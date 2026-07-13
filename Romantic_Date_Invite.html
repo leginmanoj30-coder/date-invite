@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Date ❤️</title>
+<style>
+body{
+ margin:0;overflow:hidden;font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#ffd1dc,#fff7fb);
+ display:flex;justify-content:center;align-items:center;height:100vh;
+}
+.card{
+ background:white;padding:30px;border-radius:18px;text-align:center;
+ box-shadow:0 10px 25px rgba(0,0,0,.2);width:360px;position:relative;
+}
+button{padding:10px 22px;border:none;border-radius:8px;cursor:pointer;font-size:16px}
+#yes{background:#ff4d88;color:#fff;}
+#no{background:#ddd;position:absolute;}
+#picker{display:none;margin-top:15px}
+input{padding:8px;font-size:16px}
+</style>
+</head>
+<body>
+
+<audio id="bgm" loop controls style="position:fixed;bottom:10px;left:10px">
+  <!-- Replace with your own MP3 URL -->
+  <source src="YOUR_ROMANTIC_SONG.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+<h2>❤️ Will You Go on a Date With Me? ❤️</h2>
+<p>You only need to say YES 😊</p>
+
+<button id="yes">Yes 💖</button>
+<button id="no">No 🙈</button>
+
+<div id="picker">
+<h3>Pick Our Date 📅</h3>
+<input type="date" id="date"><br><br>
+<select id="plan">
+<option>🌳 Day Out</option>
+<option>🍽️ Dinner at a Nice Hotel</option>
+<option>🎬 Movie</option>
+<option>🌅 Beach Walk</option>
+<option>☕ Café Date</option>
+<option>🎁 Surprise Date</option>
+</select><br><br>
+<button onclick="confirmDate()">Confirm ❤️</button>
+</div>
+</div>
+
+<script>
+const no=document.getElementById('no');
+const yes=document.getElementById('yes');
+const card=document.querySelector('.card');
+
+no.style.left='210px';
+no.style.top='145px';
+
+no.addEventListener('mouseover',move);
+no.addEventListener('click',move);
+
+function move(){
+ const maxX=window.innerWidth-120;
+ const maxY=window.innerHeight-60;
+ no.style.position='fixed';
+ no.style.left=Math.random()*maxX+'px';
+ no.style.top=Math.random()*maxY+'px';
+}
+
+yes.onclick=function(){
+ document.getElementById('picker').style.display='block';
+ alert("Yay! ❤️ Now choose our special date.");
+ let audio=document.getElementById('bgm');
+ audio.play().catch(()=>{});
+}
+
+function confirmDate(){
+ const d=document.getElementById('date').value;
+ const p=document.getElementById('plan').value;
+ if(!d){alert("Please pick a date.");return;}
+ alert("❤️ It's a date!\n\nDate: "+d+"\nPlan: "+p+"\nCan't wait to see you!");
+}
+</script>
+</body>
+</html>
